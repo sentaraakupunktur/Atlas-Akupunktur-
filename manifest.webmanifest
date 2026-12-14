@@ -1,0 +1,19 @@
+{
+  "name": "Jalur Qi – Belajar Akupunktur & TCM",
+  "short_name": "Jalur Qi",
+  "description": "Teori, diagnosa, 361 titik dan titik ekstra dengan gambar lokasi, herbal BPOM, food therapy, teknik, dan kasus klinis akupunktur.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eef2f5",
+  "theme_color": "#1b6a8c",
+  "lang": "id",
+  "categories": ["education", "medical", "health"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
