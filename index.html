@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eef2f5,#0d1517);--card:light-dark(#fff,#152124);--soft:light-dark(#e8eef1,#1d2b2f);--ink:light-dark(#15323b,#e3eef0);--mut:light-dark(#6a7d86,#93a7ad);--line:light-dark(#e4eaed,#24353a);--teal:light-dark(#1b6a8c,#5bb3d3);--green:light-dark(#12a35c,#3fcf88);--grad:linear-gradient(90deg,#1b6a8c,#12a35c);--red:light-dark(#c0392b,#ef7a6a);--gold:light-dark(#a87516,#e6b85a);--sh:0 1px 2px rgb(20 50 60/.04),0 8px 24px rgb(20 50 60/.07);--c1:light-dark(#1b6a8c,#5bb3d3);--c2:light-dark(#c0563f,#ee8a72);--c3:light-dark(#a87516,#e6b85a);--c4:light-dark(#12a35c,#3fcf88);--c5:light-dark(#d07a1f,#f0a456);--c6:light-dark(#3c64b4,#86a6ea);--c7:light-dark(#8a4fb0,#c19be0)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#eef2f5,#0d1517);--card:light-dark(#fff,#152124);--soft:light-dark(#e8eef1,#1d2b2f);--ink:light-dark(#15323b,#e3eef0);--mut:light-dark(#6a7d86,#93a7ad);--line:light-dark(#e4eaed,#24353a);--teal:light-dark(#1b6a8c,#5bb3d3);--green:light-dark(#12a35c,#3fcf88);--grad:linear-gradient(90deg,#1b6a8c,#12a35c);--red:light-dark(#c0392b,#ef7a6a);--gold:light-dark(#a87516,#e6b85a);--sh:0 1px 2px rgb(20 50 60/.04),0 8px 24px rgb(20 50 60/.07);--c1:light-dark(#1b6a8c,#5bb3d3);--c2:light-dark(#c0563f,#ee8a72);--c3:light-dark(#a87516,#e6b85a);--c4:light-dark(#12a35c,#3fcf88);--c5:light-dark(#d07a1f,#f0a456);--c6:light-dark(#3c64b4,#86a6ea);--c7:light-dark(#8a4fb0,#c19be0)}
+:root[data-theme]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:800;line-height:1.15;margin:0;letter-spacing:-.01em}
@@ -68,7 +68,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
   <button class="ib" id="bk" aria-label="Kembali" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="ht"><h1 id="ttl">Dashboard</h1><p id="tsub"></p></div>
   <button class="ib" id="kb" aria-label="Menu lainnya" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/></svg></button>
-  <div class="menu" id="km" hidden><button data-go="saved">Tersimpan <span id="nsv">0</span></button><button data-go="">Dashboard</button><button data-go="m-meridian">Daftar titik</button></div>
+  <div class="menu" id="km" hidden><button id="thm" type="button">Tema gelap</button><button data-go="saved">Tersimpan <span id="nsv">0</span></button><button data-go="">Dashboard</button><button data-go="m-meridian">Daftar titik</button></div>
 </div></header>
 
 <style>
@@ -1266,6 +1266,9 @@ document.getElementById("mn").onclick=openSide;scrim.onclick=closeSide;
 kb.onclick=ev=>{ev.stopPropagation();km.hidden=!km.hidden;kb.setAttribute("aria-expanded",!km.hidden)};
 km.addEventListener("click",ev=>{const b=ev.target.closest("[data-go]");if(b){km.hidden=true;location.hash=b.dataset.go;if(!b.dataset.go)route()}});
 document.addEventListener("click",ev=>{if(!km.hidden&&!km.contains(ev.target))km.hidden=true});
+try{if(localStorage.getItem("jq-mode")==="dark")document.documentElement.dataset.mode="dark"}catch(e){}
+const thm=document.getElementById("thm");const thmLbl=()=>{thm.textContent=document.documentElement.dataset.mode==="dark"?"Tema terang":"Tema gelap"};thmLbl();
+thm.onclick=ev=>{ev.stopPropagation();const d=document.documentElement.dataset.mode==="dark";if(d)delete document.documentElement.dataset.mode;else document.documentElement.dataset.mode="dark";try{localStorage.setItem("jq-mode",d?"light":"dark")}catch(e){}thmLbl();km.hidden=true};
 function setTop(t,sub,back){ttl.textContent=t;tsub.textContent=sub||"";bk.hidden=!back}
 const srch=(ph)=>`<label class="sr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="${ph}" aria-label="Cari" autocomplete="off"><button type="button" id="qx" aria-label="Hapus pencarian" hidden>×</button></label>`;
 const tblH=(items,lim)=>`<div class="tbl"><div class="th"><span>KODE</span><span>MATERI</span><span>RINGKASAN</span><span>STATUS</span><span></span></div>${items.length?`<ul class="list">${items.slice(0,lim||9999).map(rowH).join("")}</ul>`:`<p class="empty">Tidak ada yang cocok. Coba kata lain, misalnya kode titik (LR3) atau nama sindrom.</p>`}</div>`;
